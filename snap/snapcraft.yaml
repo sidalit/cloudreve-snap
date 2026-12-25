@@ -5,34 +5,38 @@ title: Cloudreve
 icon: snap/gui/cloudreve.png
 summary: Self-hosted file management and sharing system
 description: |
-  Cloudreve is a self-hosted cloud drive. Upload, organize, preview and
-  share files from a browser or over WebDAV, with several users and groups.
-  Files can be kept on this machine, on another Cloudreve node, on OneDrive
-  or on S3-compatible and other object storage.
+  Cloudreve is a self-hosted cloud drive. Upload, organize, preview and share
+  files from a browser or over WebDAV, with several users and groups. Files
+  can be kept on this machine, on another Cloudreve node, on OneDrive or on
+  S3-compatible and other object storage.
+
+  **Requirements**
+
+  Remote download needs aria2 or qBittorrent, installed separately.
 
   **Getting started**
 
-  The service starts right after installation and listens on
-  127.0.0.1:5212 (this machine only). Open http://localhost:5212 and
-  register an account: the first registered account becomes the
+  The service starts after installation on `http://127.0.0.1:5212`. Open it
+  and register an account: the first registered account becomes the
   administrator.
+
+  **Settings**
 
   To open it to your network:
 
      sudo snap set cloudreve listen=:5212
 
-  **Data and settings**
+  The configuration file, the SQLite database and uploaded files are kept in
+  /var/snap/cloudreve/common/data. Database, Redis, TLS and slave node
+  settings go in conf.ini in that folder. After editing it, run:
 
-  The configuration file, the SQLite database and uploaded files are kept
-  in /var/snap/cloudreve/common/data. Database, Redis, TLS and slave node
-  settings go in conf.ini in that folder; restart the service after
-  editing it. To store files on disks mounted under /media or /mnt:
+     sudo snap restart cloudreve.daemon
 
-     sudo snap connect cloudreve:removable-media
+  **Access**
 
-  This is the community edition, without the optional helper programs:
-  thumbnails are made for JPEG, PNG and GIF images and music covers only,
-  and remote download needs a separately installed aria2 or qBittorrent.
+  Cloudreve stores files in its own data folder and cannot read your home
+  directory. Thumbnails are made for JPEG, PNG and GIF images and music covers
+  only.
 license: GPL-3.0-only
 grade: stable
 confinement: strict
